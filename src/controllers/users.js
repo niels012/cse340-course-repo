@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
+import { getProjectsByVolunteer } from '../models/volunteers.js';
 
 // PostgreSQL error code for a UNIQUE constraint violation (email must be unique)
 const UNIQUE_VIOLATION = '23505';
@@ -120,15 +121,19 @@ const requireRole = (role) => {
     };
 };
 
-const showDashboard = (req, res) => {
+const showDashboard = async (req, res) => {
     // requireLogin (on the route) guarantees req.session.user exists here
     const user = req.session.user;
+
+    // The projects this user has signed up to volunteer for
+    const volunteerProjects = await getProjectsByVolunteer(user.user_id);
 
     res.render('dashboard', {
         title: 'Dashboard',
         name: user.name,
         email: user.email,
-        role: user.role_name
+        role: user.role_name,
+        volunteerProjects
     });
 };
 

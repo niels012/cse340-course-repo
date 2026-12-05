@@ -24,6 +24,27 @@
         <dt>Description</dt>
         <dd><%= project.description %></dd>
     </dl>
+    <%# Volunteer section: only logged-in users see any volunteer functionality %>
+    <% if (isLoggedIn) { %>
+        <section class="volunteer-panel<%= isVolunteering ? ' is-volunteering' : '' %>" aria-labelledby="volunteer-heading">
+            <% if (isVolunteering) { %>
+                <h2 id="volunteer-heading" class="volunteer-status">
+                    <span class="volunteer-check" aria-hidden="true">&#10003;</span> You are volunteering for this project
+                </h2>
+                <p class="volunteer-text">Thank you for signing up! You can find this project on your <a href="/dashboard">dashboard</a>.</p>
+                <form class="inline-form" action="/project/<%= project.project_id %>/unvolunteer" method="POST">
+                    <button type="submit" class="btn btn-outline">Remove me as a volunteer</button>
+                </form>
+            <% } else { %>
+                <h2 id="volunteer-heading" class="volunteer-status">Want to help?</h2>
+                <p class="volunteer-text">Sign up to volunteer for this service project.</p>
+                <form class="inline-form" action="/project/<%= project.project_id %>/volunteer" method="POST">
+                    <button type="submit" class="btn btn-primary">Volunteer for this project</button>
+                </form>
+            <% } %>
+        </section>
+    <% } %>
+
     <% if (user && user.role_name === 'admin') { %>
         <div class="page-actions">
             <a class="btn btn-outline" href="/edit-project/<%= project.project_id %>">Edit Project</a>

@@ -179,3 +179,17 @@ CREATE TABLE users (
     role_id INTEGER REFERENCES roles(role_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- ========================================
+-- Junction table: Project Volunteers (Users <-> Service Projects, many-to-many)
+-- A user can volunteer for many projects, and a project can have many volunteers.
+-- The composite primary key stops the same user signing up for the same project twice.
+-- ========================================
+CREATE TABLE project_volunteers (
+    user_id INTEGER NOT NULL
+        REFERENCES users (user_id) ON DELETE CASCADE,
+    project_id INTEGER NOT NULL
+        REFERENCES service_projects (project_id) ON DELETE CASCADE,
+    signed_up_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, project_id)
+);

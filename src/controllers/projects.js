@@ -2,6 +2,7 @@ import { getUpcomingProjects, getProjectDetails } from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
 import { createProject, updateProject } from '../models/projects.js';
 import { getAllOrganizations } from '../models/organizations.js';
+import { isUserVolunteer } from '../models/volunteers.js';
 import { body, validationResult } from 'express-validator';
 
 // Define validation rules for the new project form
@@ -45,7 +46,12 @@ const showProjectDetailsPage = async (req, res) => {
 
     const categories = await getCategoriesByProjectId(id);
 
-    res.render('project', { title: project.title, project, categories });
+    // For logged-in users, check whether they already volunteer for this project
+    // so the page can show "Volunteer" or "You are volunteering" + "Remove"
+    const sessionUser = req.session.user;
+    const isVolunteering = sessionUser ? await isUserVolunteer(sessionUser.user_id, id) : false;
+
+    res.render('project', { title: project.title, project, categories, isVolunteering });
 };
 
 const showNewProjectForm = async (req, res) => {

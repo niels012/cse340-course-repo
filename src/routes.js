@@ -35,6 +35,7 @@ import {
     showDashboard,
     showUsersPage
 } from './controllers/users.js';
+import { processVolunteerSignup, processVolunteerRemoval } from './controllers/volunteers.js';
 
 const router = express.Router();
 
@@ -103,6 +104,11 @@ router.get('/dashboard', requireLogin, showDashboard);
 
 // Admin-only users list (non-admins are redirected to the dashboard by requireRole)
 router.get('/users', requireRole('admin'), showUsersPage);
+
+// Volunteer routes: only logged-in users can sign up for or leave a project.
+// POST is used because these change data.
+router.post('/project/:id/volunteer', requireLogin, processVolunteerSignup);
+router.post('/project/:id/unvolunteer', requireLogin, processVolunteerRemoval);
 
 // error-handling routes
 router.get('/test-error', testErrorPage);

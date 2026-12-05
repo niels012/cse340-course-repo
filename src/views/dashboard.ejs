@@ -41,6 +41,36 @@
             </ul>
         </section>
 
+        <%# Projects this user volunteers for, each with a button to remove themselves %>
+        <section class="dash-card dash-card-wide" aria-labelledby="volunteer-heading">
+            <h3 id="volunteer-heading">My Volunteer Projects</h3>
+            <% if (volunteerProjects.length === 0) { %>
+                <p class="dash-card-text">You haven't signed up for any projects yet.</p>
+                <a class="btn btn-primary" href="/projects">Browse service projects</a>
+            <% } else { %>
+                <ul class="volunteer-list">
+                    <% volunteerProjects.forEach(project => { %>
+                        <% const projectDate = new Date(project.date); %>
+                        <li>
+                            <div class="volunteer-info">
+                                <a class="volunteer-title" href="/project/<%= project.project_id %>"><%= project.title %></a>
+                                <span class="volunteer-meta">
+                                    <time datetime="<%= projectDate.toLocaleDateString('en-CA') %>"><%= projectDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></time>
+                                    &middot; <%= project.organization_name %>
+                                    &middot; <%= project.location %>
+                                </span>
+                            </div>
+                            <form class="inline-form" action="/project/<%= project.project_id %>/unvolunteer" method="POST">
+                                <%# Tells the controller to come back to the dashboard after removing %>
+                                <input type="hidden" name="from" value="dashboard">
+                                <button type="submit" class="btn btn-outline btn-sm" aria-label="Remove me from <%= project.title %>">Remove</button>
+                            </form>
+                        </li>
+                    <% }); %>
+                </ul>
+            <% } %>
+        </section>
+
         <%# Only admins see the admin tools, including the link to the users page (user is set in server.js) %>
         <% if (isAdmin) { %>
             <section class="dash-card dash-card-admin" aria-labelledby="admin-heading">
