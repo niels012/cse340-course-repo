@@ -2,7 +2,7 @@ import { getUpcomingProjects, getProjectDetails } from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
 import { createProject, updateProject } from '../models/projects.js';
 import { getAllOrganizations } from '../models/organizations.js';
-import { isUserVolunteer } from '../models/volunteers.js';
+import { isUserVolunteer, getProjectsByVolunteer } from '../models/volunteers.js';
 import { body, validationResult } from 'express-validator';
 
 // Define validation rules for the new project form
@@ -33,7 +33,14 @@ const showProjectsPage = async (req, res) => {
     const projects = await getUpcomingProjects(NUMBER_OF_UPCOMING_PROJECTS);
     const title = 'Upcoming Service Projects';
 
-    res.render('projects', { title, projects });
+    // For logged-in users, the IDs of the projects they volunteer for,
+    // so the list can mark those projects with a "Volunteering" badge
+    const sessionUser = req.session.user;
+    const volunteeringIds = sessionUser
+        ? (await getProjectsByVolunteer(sessionUser.user_id)).map(project => project.project_id)
+        : [];
+
+    res.render('projects', { title, projects, volunteeringIds });
 };
 
 const showProjectDetailsPage = async (req, res) => {

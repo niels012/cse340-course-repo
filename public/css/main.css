@@ -1456,3 +1456,31 @@ body > main .volunteer-status {
 .volunteer-list .btn-sm {
     margin-top: 0;
 }
+
+/* ========================================
+   Projects list: mark projects the user volunteers for
+   ======================================== */
+.project-list > li.is-volunteering {
+    background-color: #f1f8f2;
+    box-shadow: inset 4px 0 0 #2e7d32; /* green bar on the left edge */
+}
+
+.project-list > li.is-volunteering:hover {
+    background-color: #e6f4ea;
+    box-shadow: inset 4px 0 0 #2e7d32;
+}
+
+.volunteer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    align-self: center;
+    padding: 0.15rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1f5f2a;           /* 7.1:1 on its background */
+    background-color: #e6f4ea;
+    border: 1px solid #b7dfc1;
+    border-radius: 999px;
+    white-space: nowrap;
+}
